@@ -44,8 +44,8 @@ def get_failed_events(events):
             failed_events.append(event)
     return failed_events
 
-def find_suspicious_activity(events):
-
+def find_suspicious_activity(file):
+    events = parse_file(file)
     events = prep_events(events)
 
     groupings = {} #empty dictionary
@@ -85,18 +85,20 @@ def find_suspicious_activity(events):
     
     
 
-events = parse_file("sample2_logins.csv")
 
-print(find_suspicious_activity(events))
 
-# failures = get_failed_events(events)
+if __name__ == "__main__": # This ensures it only runs when the file is run directly, not unintentionally 
 
-# print("Total events:", len(events))
-# print("Failed events:", len(failures))
+    alerts = find_suspicious_activity("sample2_logins.csv")
 
-# print(type(events[0]["timestamp"]))
+    for alert in alerts:
+        print(alert)
+        
+""" 
+Cheat Sheet
 
-# time_difference = events[-1]["timestamp"] - events[0]["timestamp"]
-# print(time_difference.total_seconds())
-
+groupings = {} maps each identity tuple to its list of failed events.
+alert = {...} describes one suspicious finding.
+alerts = [] holds all those findings.
+"""
     
