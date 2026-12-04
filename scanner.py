@@ -44,8 +44,8 @@ def get_failed_events(events):
             failed_events.append(event)
     return failed_events
 
-def find_suspicious_activity(file):
-    events = parse_file(file)
+def find_suspicious_activity(events):
+    
     events = prep_events(events)
 
     groupings = {} #empty dictionary
@@ -89,11 +89,12 @@ def find_suspicious_activity(file):
 
 if __name__ == "__main__": # This ensures it only runs when the file is run directly, not unintentionally 
 
-    alerts = find_suspicious_activity("sample2_logins.csv")
-
+    events = parse_file("sample2_logins.csv")
+    
+    alerts = find_suspicious_activity(events)
     for alert in alerts:
         print(alert)
-        
+
 """ 
 Cheat Sheet
 
