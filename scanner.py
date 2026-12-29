@@ -105,13 +105,14 @@ def get_failed_events(events):
     failed_events = []
 
     for event in events:
-        if event["outcome"] == "failure":
+        if event["outcome"] == "failure" or event["outcome"] == "failed":
             failed_events.append(event)
     return failed_events
 
 def find_suspicious_activity(events):
     
     events = prep_events(events)
+    
 
     groupings = {} #empty dictionary
 
@@ -178,5 +179,7 @@ Cheat Sheet
 groupings = {} maps each identity tuple to its list of failed events
 alert = {...} describes one suspicious finding
 alerts = [] holds all those findings
+
+parse_file --> generalize_events --> find_suspicious_activity
 """
     
