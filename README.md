@@ -8,3 +8,5 @@ When the find_suspicious_activity method is called, events are iterated and adde
 Problems that occurred in this stage of the project: had difficulty deciding what the general red flag would be. Decided on 5 logins within 5 mins to decrease the probability for human errors with logging in. 
 
 12/24 - Implemented a parser for a JSON format. scanner.py now has the ability to simplify events into a single generic dictionary that can be used to detect suspicious logins.
+
+12/31 - Scanner passes all tests. Can now detect suspicious activity in json and csv logs, the initial DevSecOps-Scanner version 1 is complete. Next goal is to implement a research aspect to this project, based on hypothesis and conditions. 
